@@ -1,0 +1,78 @@
+== soak exact 30 min  2026-12-19 16:18:16
+wave   1 users=2 json,sampled                              24.1s   41.8 tok/s  OK
+wave   2 users=4 prose,arabic,json,chat                    29.6s   82.2 tok/s  OK
+wave   3 users=1 prose                                     20.1s   44.7 tok/s  OK
+wave   4 users=1 prose                                     20.7s   43.5 tok/s  OK
+wave   5 users=2 doc,sampled                               19.8s   56.2 tok/s  OK
+wave   6 users=3 json,tool,prose                           24.3s   64.3 tok/s  OK
+wave   7 users=1 doc                                       15.4s   45.5 tok/s  OK
+wave   8 users=2 tool,tool                                  1.9s   64.6 tok/s  OK
+wave   9 users=3 chat,sampled,doc                          20.1s   58.1 tok/s  OK
+wave  10 users=4 arabic,doc,sampled,prose                  37.7s   79.5 tok/s  OK
+wave  11 users=6 json,prose,sampled,arabic,sampled,tool    38.6s   86.8 tok/s  OK
+wave  12 users=2 long,chat                                 74.4s    5.7 tok/s  OK
+wave  13 users=6 prose,chat,prose,json,sampled,prose       38.8s   96.9 tok/s  OK
+wave  14 users=3 prose,json,arabic                         32.4s   74.0 tok/s  OK
+wave  15 users=1 doc                                       16.8s   41.7 tok/s  OK
+wave  16 users=1 prose                                     21.3s   42.3 tok/s  OK
+wave  17 users=2 doc,chat                                  16.5s   44.5 tok/s  OK
+wave  18 users=4 prose,sampled,chat,sampled                26.5s   66.1 tok/s  OK
+wave  19 users=4 sampled,sampled,json,sampled              20.4s   84.5 tok/s  OK
+wave  20 users=1 arabic                                    21.7s   41.5 tok/s  OK
+wave  21 users=1 chat                                       0.6s   34.0 tok/s  OK
+wave  22 users=4 sampled,tool,prose,prose                  29.3s   77.1 tok/s  OK
+wave  23 users=2 chat,sampled                              13.1s   40.8 tok/s  OK
+wave  24 users=2 long,sampled                              76.7s   11.0 tok/s  OK
+wave  25 users=3 tool,tool,chat                             2.0s   76.7 tok/s  OK
+wave  26 users=1 tool                                       1.4s   44.0 tok/s  OK
+wave  27 users=4 tool,chat,sampled,arabic                  27.9s   52.7 tok/s  OK
+wave  28 users=1 doc                                       16.1s   43.5 tok/s  OK
+wave  29 users=2 prose,sampled                             23.9s   56.0 tok/s  OK
+wave  30 users=6 prose,doc,prose,chat,json,prose           35.9s  112.4 tok/s  OK
+wave  31 users=1 arabic                                    22.9s   39.4 tok/s  OK
+wave  32 users=1 doc                                       16.0s   43.7 tok/s  OK
+wave  33 users=1 prose                                     23.1s   39.0 tok/s  OK
+wave  34 users=4 tool,arabic,chat,prose                    29.2s   65.1 tok/s  OK
+wave  35 users=3 prose,json,chat                           27.8s   55.3 tok/s  OK
+wave  36 users=2 long,tool                                 71.3s    6.5 tok/s  OK
+wave  37 users=6 chat,chat,json,prose,chat,chat            25.7s   62.2 tok/s  OK
+wave  38 users=1 arabic                                    23.5s   38.4 tok/s  OK
+wave  39 users=1 sampled                                    9.3s   38.6 tok/s  OK
+wave  40 users=1 chat                                       0.8s   40.8 tok/s  OK
+wave  41 users=2 prose,arabic                              28.8s   62.4 tok/s  OK
+wave  42 users=4 chat,tool,doc,prose                       28.4s   59.8 tok/s  OK
+wave  43 users=1 chat                                       1.0s   42.1 tok/s  OK
+wave  44 users=1 arabic                                    20.9s   43.1 tok/s  OK
+wave  45 users=1 chat                                       1.0s   40.5 tok/s  OK
+wave  46 users=1 sampled                                   12.4s   40.4 tok/s  OK
+wave  47 users=3 chat,doc,prose                            27.7s   58.6 tok/s  OK
+wave  48 users=2 long,doc                                  78.7s   14.0 tok/s  OK
+wave  49 users=6 doc,doc,prose,json,json,prose             40.9s  107.6 tok/s  OK
+wave  50 users=4 arabic,tool,sampled,chat                  28.0s   48.9 tok/s  OK
+wave  51 users=1 prose                                     21.7s   41.5 tok/s  OK
+wave  52 users=2 prose,tool                                23.5s   40.9 tok/s  OK
+wave  53 users=6 doc,doc,json,chat,chat,doc                26.6s  103.4 tok/s  OK
+wave  54 users=1 prose                                     23.1s   39.0 tok/s  OK
+wave  55 users=2 doc,arabic                                28.7s   55.8 tok/s  OK
+wave  56 users=6 json,doc,json,json,tool,json              27.7s  113.9 tok/s  OK
+wave  57 users=4 sampled,prose,json,doc                    34.3s   74.8 tok/s  OK
+wave  58 users=4 prose,tool,prose,chat                     26.2s   72.3 tok/s  OK
+wave  59 users=2 chat,arabic                               24.3s   38.4 tok/s  OK
+wave  60 users=1 long                                      69.1s    5.8 tok/s  OK
+wave  61 users=3 tool,tool,arabic                          24.3s   42.0 tok/s  OK
+wave  62 users=2 arabic,doc                                28.9s   55.3 tok/s  OK
+wave  63 users=1 sampled                                   11.9s   40.2 tok/s  OK
+wave  64 users=1 arabic                                    21.4s   42.1 tok/s  OK
+wave  65 users=6 chat,tool,sampled,tool,chat,sampled       13.2s   73.6 tok/s  OK
+wave  66 users=2 prose,sampled                             24.0s   54.7 tok/s  OK
+wave  67 users=4 doc,prose,prose,tool                      30.2s   84.8 tok/s  OK
+wave  68 users=1 arabic                                    21.8s   41.3 tok/s  OK
+wave  69 users=6 chat,tool,json,chat,chat,arabic           26.1s   63.2 tok/s  OK
+wave  70 users=2 json,sampled                              17.8s   56.5 tok/s  OK
+wave  71 users=6 doc,sampled,chat,arabic,arabic,prose      39.3s   98.8 tok/s  OK
+SOAK 188 requests in 71 waves over 30 min: 188 ok, 0 failed, 96089 tokens
+== errors in each rank's log (Traceback / ERROR / CUDA error / illegal memory access)
+rank 0: 0
+rank 1: 0
+rank 2: 0
+rank 3: 0
