@@ -1,0 +1,76 @@
+== exact-8k-nosplit-b  2026-12-19 20:40:21
+== decode
+prose        prompt=    31 out= 500 ttft=  0.44s decode= 40.8 tok/s  head="I'll respond with a detailed 600-word explanation of how commercial lease early terminatio"
+prose        prompt=    31 out= 500 ttft=  0.37s decode= 44.2 tok/s  head="I'll respond with a detailed 600-word explanation of how commercial lease early terminatio"
+prose        prompt=    31 out= 500 ttft=  0.39s decode= 38.8 tok/s  head="I'll respond with a detailed 600-word explanation of how commercial lease early terminatio"
+prose        MEDIAN decode= 40.8 tok/s over 3 runs (min 38.8, max 44.2)
+arabic       prompt=    41 out= 500 ttft=  0.47s decode= 38.5 tok/s  head="I'll respond in Arabic, detailed explanation 500 words about difference deferred revenues "
+arabic       prompt=    41 out= 500 ttft=  0.38s decode= 40.8 tok/s  head="I'll respond in Arabic, detailed explanation 500 words difference deferred revenues and ac"
+arabic       prompt=    41 out= 500 ttft=  0.40s decode= 38.0 tok/s  head="I'll respond in Arabic, detailed explanation 500 words difference deferred revenues and ac"
+arabic       MEDIAN decode= 38.5 tok/s over 3 runs (min 38.0, max 40.8)
+doc-extract  prompt=  3993 out= 500 ttft=  2.82s decode= 48.4 tok/s  head="I'll respond to the user's extraction task. Should carefully copy every sentence mentions "
+doc-extract  prompt=  3993 out= 500 ttft=  0.63s decode= 49.3 tok/s  head="I'll respond to the user's extraction task. Should carefully copy every sentence mentions "
+doc-extract  prompt=  3993 out= 500 ttft=  0.60s decode= 50.8 tok/s  head="I'll respond to the user's extraction task. Should carefully copy every sentence mentions "
+doc-extract  MEDIAN decode= 49.3 tok/s over 3 runs (min 48.4, max 50.8)
+doc-json     prompt=  4004 out= 500 ttft=  0.63s decode= 50.9 tok/s  head="I'll respond with JSON only, keys model_name total_parameters active_parameters node_count"
+doc-json     prompt=  4004 out= 500 ttft=  0.61s decode= 49.8 tok/s  head="I'll respond with JSON only, keys model_name total_parameters active_parameters node_count"
+doc-json     prompt=  4004 out= 500 ttft=  0.61s decode= 51.5 tok/s  head="I'll respond with JSON only, keys model_name total_parameters active_parameters node_count"
+doc-json     MEDIAN decode= 50.9 tok/s over 3 runs (min 49.8, max 51.5)
+== prefill
+prefill   9790 tokens in   4.17s ->   2350 tok/s
+prefill  36680 tokens in  14.92s ->   2458 tok/s
+prefill  73341 tokens in  29.35s ->   2498 tok/s
+prefill   9789 tokens in   3.92s ->   2500 tok/s
+prefill  36681 tokens in  14.19s ->   2585 tok/s
+prefill  73344 tokens in  29.34s ->   2500 tok/s
+== decode at depth
+context  30160: prefill  2567 tok/s, decode  47.8 tok/s over 400 tokens
+== quality
+PASS  What is 17 * 23? Answer with just the number.                          -> '391'
+PASS  A loan of 250,000 SAR accrues simple interest at 6% per year. What is  -> '45000'
+PASS  Revenue is 1,200,000 and cost of goods sold is 780,000. What is the gr -> '35%'
+PASS  VAT in Saudi Arabia is 15%. What is the VAT on an invoice of 8,400 SAR -> '1260'
+PASS  In which year did Saudi Arabia introduce VAT? Just the year.           -> '2018'
+PASS  Under IFRS 16, is a lessee's right-of-use asset recognised on the bala -> 'Yes.'
+PASS  What is the capital of Australia? One word.                            -> 'Canberra'
+PASS  ما عاصمة المملكة العربية السعودية؟ أجب بكلمة واحدة.                    -> 'الرياض'
+PASS  كم يساوي ١٢ × ١٥؟ أجب بالرقم فقط.                                      -> '180'
+PASS  ما هي نسبة ضريبة القيمة المضافة في السعودية؟ أجب بالرقم فقط.           -> '15%'
+PASS  Extract the amount in digits only: 'The tenant shall pay twelve thousa -> '12500'
+PASS  How many days are in a leap year? Just the number.                     -> '366'
+PASS  JSON extraction -> '{"currency":"SAR","amount":12500,"due_date":"2027-03-15"}'
+PASS  tool call -> [('get_fx_rate', '{"base": "USD", "quote": "SAR"}')]
+PASS  recall What is the security deposit for the Olaya warehouse? -> 'The security deposit for the Olaya warehouse is **73,400 SAR**.'
+PASS  recall What arbitration seat did the parties agree? -> 'Dubai International Financial Centre.'
+PASS  recall When does the lease for unit 4B expire?  -> '30 June 2031.'
+QUALITY 17/17 passed
+== accuracy vs stock
+file                         tokens   top1 %        KL    |d lp|  ppl ref ppl cand
+ar-finance-legal.txt            953   98.95%   0.00100   0.02654    2.678    2.674
+en-apache-license.txt          2192  100.00%   0.00001   0.00028    1.025    1.025
+en-finance-lease.txt            907   98.68%   0.00148   0.02831    2.316    2.320
+en-tech-readme.txt             3567   96.89%   0.00293   0.04799    5.854    5.848
+ALL                            7619   98.25%   0.00168   0.02924    2.879    2.878
+== greedy vs stock
+Comparing ref-exact-8k-nosplit-b.json vs ref-stock.json:
+Prompt       | Agree     | Exact | First split (ref vs cand, top-2 margins)
+----------------------------------------------------------------------------------------------------
+en_legal     |  27/96    | True  | idx 27: ' Should'(-1.588, gap=0.047) vs ' Force'(-1.601, gap=0.001); ref in cand top-2
+ar_finance   |  29/96    | True  | idx 29: ' liabilities'(-1.112, gap=0.054) vs ' deferred'(-1.114, gap=0.099); ref in cand top-2
+math         |  23/96    | True  | idx 23: ' ='(-1.474, gap=0.153) vs ' '(-1.565, gap=0.032); ref in cand top-2
+json         |  58/58    | True  | 100% match
+code         |  52/96    | True  | idx 52: ' the'(-1.234, gap=0.012) vs ' a'(-1.250, gap=0.005); ref in cand top-2
+doc          |  42/96    | True  | idx 42: ' exact'(-1.010, gap=0.118) vs ' final'(-0.963, gap=0.118); ref in cand top-2
+== smoke
+--- arithmetic (low effort): 0.8s finish=stop out_tokens=25 -> 32.3 tok/s
+42
+--- tool call: 1.8s finish=tool_calls out_tokens=59 -> 33.0 tok/s
+tool_calls: [('get_fx_rate', '{"base": "USD", "quote": "SAR"}')]
+
+--- Arabic finance (high effort): 15.6s finish=stop out_tokens=590 -> 37.8 tok/s
+- **الإيرادات المؤجلة:** مبالغ استلمتها الشركة **قبل** تقديم الخدمة أو تسليم البضاعة، فتُسجَّل كالتزام حتى يتحقق الإيراد.
+- **المصروفات المستحقة:** مصروفات تخص الفترة المحاسبية **ولم تُدفع بعد**، فتُسجَّل كمصروف والتزام.
+
+**مثال لشركة سعودية لتقنية المعلومات:**  
+استلمت في ديسمبر **120,000 ريال** مقدمًا لعقد صيانة سنوي يبدأ في يناير. تُسجَّل المبالغ «إيرادات مؤجلة»، ثم تُحوَّل إلى إيرادات بواقع **10,000 ريال شهريًا** خلال سنة العقد. أما رواتب ديسمبر البالغة **30,000 ريال**، والمدفوعة في يناير، فتُسجَّل في نهاية ديسمبر كـ«مصروفات مستحقة».
+--- 4 users at once: total 130.1 tok/s, each ~32.8 tok/s

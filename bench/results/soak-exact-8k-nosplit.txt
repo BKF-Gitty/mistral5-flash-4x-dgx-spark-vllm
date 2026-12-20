@@ -1,0 +1,55 @@
+== soak exact-8k-nosplit 30 min  2026-12-19 20:46:58
+wave   1 users=1 arabic                                    21.4s   42.1 tok/s  OK
+wave   2 users=3 arabic,sampled,json                       31.3s   61.5 tok/s  OK
+wave   3 users=2 arabic,arabic                             30.1s   59.7 tok/s  OK
+wave   4 users=1 arabic                                    20.5s   43.9 tok/s  OK
+wave   5 users=3 prose,prose,chat                          29.1s   63.0 tok/s  OK
+wave   6 users=2 prose,sampled                             25.3s   51.2 tok/s  OK
+wave   7 users=2 chat,tool                                  1.7s   56.6 tok/s  OK
+wave   8 users=1 chat                                       0.8s   44.2 tok/s  OK
+wave   9 users=1 chat                                       0.8s   41.4 tok/s  OK
+wave  10 users=1 chat                                       1.2s   43.6 tok/s  OK
+wave  11 users=2 chat,doc                                  17.5s   41.2 tok/s  OK
+wave  12 users=3 long,prose,chat                          288.8s    4.6 tok/s  OK
+wave  13 users=2 chat,sampled                              12.5s   39.5 tok/s  OK
+wave  14 users=6 json,chat,chat,tool,json,json             22.6s   84.8 tok/s  OK
+wave  15 users=2 prose,sampled                             25.2s   55.0 tok/s  OK
+wave  16 users=2 tool,tool                                  1.8s   68.1 tok/s  OK
+wave  17 users=2 chat,prose                                21.2s   44.4 tok/s  OK
+wave  18 users=2 tool,chat                                  1.8s   54.9 tok/s  OK
+wave  19 users=1 arabic                                    21.6s   41.8 tok/s  OK
+wave  20 users=2 arabic,prose                              28.5s   63.1 tok/s  OK
+wave  21 users=6 doc,doc,sampled,arabic,prose,tool         34.9s  104.6 tok/s  OK
+wave  22 users=1 arabic                                    23.6s   38.1 tok/s  OK
+wave  23 users=1 arabic                                    21.1s   42.6 tok/s  OK
+wave  24 users=2 long,tool                                271.3s    1.7 tok/s  OK
+wave  25 users=6 json,arabic,prose,chat,json,doc           39.4s   94.8 tok/s  OK
+wave  26 users=2 sampled,sampled                           12.4s   53.0 tok/s  OK
+wave  27 users=1 chat                                       0.7s   31.8 tok/s  OK
+wave  28 users=4 chat,prose,arabic,tool                    28.7s   66.2 tok/s  OK
+wave  29 users=2 chat,chat                                  1.2s   45.1 tok/s  OK
+wave  30 users=2 tool,prose                                24.1s   40.0 tok/s  OK
+wave  31 users=6 prose,doc,arabic,prose,json,doc           39.9s  117.7 tok/s  OK
+wave  32 users=4 arabic,prose,prose,arabic                 37.9s   95.0 tok/s  OK
+wave  33 users=2 chat,sampled                              12.8s   41.6 tok/s  OK
+wave  34 users=6 doc,prose,prose,arabic,tool,doc           39.3s  106.0 tok/s  OK
+wave  35 users=2 chat,json                                 15.4s   40.3 tok/s  OK
+wave  36 users=2 long,tool                                271.0s    1.7 tok/s  OK
+wave  37 users=1 json                                      15.3s   39.2 tok/s  OK
+wave  38 users=3 tool,sampled,sampled                      10.5s   65.2 tok/s  OK
+wave  39 users=1 prose                                     23.3s   38.6 tok/s  OK
+wave  40 users=3 prose,sampled,prose                       30.8s   71.5 tok/s  OK
+wave  41 users=3 sampled,prose,tool                        24.9s   51.6 tok/s  OK
+wave  42 users=6 chat,json,prose,prose,sampled,chat        35.0s   82.2 tok/s  OK
+wave  43 users=2 sampled,prose                             25.2s   54.4 tok/s  OK
+wave  44 users=1 arabic                                    23.9s   37.7 tok/s  OK
+wave  45 users=1 chat                                       0.8s   40.9 tok/s  OK
+wave  46 users=3 tool,prose,tool                           22.8s   44.9 tok/s  OK
+wave  47 users=2 arabic,doc                                27.9s   57.3 tok/s  OK
+wave  48 users=2 long,sampled                             277.5s    3.2 tok/s  OK
+SOAK 118 requests in 48 waves over 30 min: 118 ok, 0 failed, 60282 tokens
+== errors in each rank's log (Traceback / ERROR / CUDA error / illegal memory access)
+rank 0: 0
+rank 1: 0
+rank 2: 0
+rank 3: 0

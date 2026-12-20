@@ -114,6 +114,44 @@ During decode (16 tokens or fewer), each MoE layer's shared expert now runs on a
 experts' one-CTA RoCE all-reduce runs on the main stream. The all-reduce is enqueued first so the shared expert's
 1,792 CTAs cannot starve it. Bit-exact: the same operations on the same data, only overlapped.
 
+## 8. The sparse-attention indexer, split across the four nodes (long context)
+
+`VLLM_MISTRAL5_INDEXER_ROW_SPLIT=1`, `VLLM_MISTRAL5_INDEXER_KEY_SPLIT=1`
+
+Each of the 12 sparse-attention layers (and the drafter's one) picks, for every token, the 2,048 earlier tokens it
+attends to: an FP8 score for every earlier key, then a top-2,048 selection. The stock build runs this indexer in full
+on all four ranks, and its cost grows with the context. In a profile of the stock build at ~150K tokens it was about
+a third of prefill time (the scoring 19%, the top-k 12.5%); at ~256K it was about 15% of decode, because past ~180K
+tokens one copy of the indexer keys no longer fits the GB10's 24 MB L2 cache.
+
+- **Prefill (`ROW_SPLIT`):** each rank scores a quarter of the prompt's rows, and the four ranks' top-2,048 index
+  rows are gathered. Each row is scored exactly as before; only the rank that does it changes. Used when the
+  context is at least 16,384 tokens; shorter prompts keep the replicated path.
+- **Decode and verify (`KEY_SPLIT`):** each rank scores an interleaved quarter of the key pages (small enough to stay
+  in L2) and takes its own top-2,048; the four candidate lists (score and position) are gathered and merged into the
+  global top-2,048 by score, all inside the CUDA graph. A CUDA-graph conditional node takes this path only when the
+  longest request in the batch has at least 131,072 tokens; otherwise the replicated path runs.
+
+Exact: every key gets the same score from the same kernel, and both paths keep the 2,048 highest, so the selected set
+is the same. Only the order of the selected positions can differ, as it already does between stock runs (the stock
+prefill top-k writes its results in a non-deterministic order), and an exact tie at the 2,048th place (rare with FP32
+scores) may be broken the other way. Checked on one GB10 (`tests/test_indexer_row_split.py`,
+`tests/test_indexer_key_split.py`: identical index sets against the replicated path, 1 to 2,048 rows and 0 to 500K
+keys) and on the cluster: on a ~153K-token document, next-token agreement between the build with these switches and
+without them was 97.95-97.98% at every depth, the same as the build without them against itself on a second run
+(97.95%).
+
+Long-context effect, measured with this recipe's scripts: see Long context in [RESULTS.md](RESULTS.md).
+
+## 9. Larger prefill chunk (a setting, no code)
+
+`BATCHED=8192` in the profile (`--max-num-batched-tokens 8192`)
+
+With this speculative-decoding setup vLLM reads prompts 2,048 tokens per step, and warns that this may be slow.
+8,192 tokens per step gave this build 3-15% more prefill speed at every length tried (10K to 507K tokens), with
+decode and accuracy unchanged (see RESULTS.md). It changes how many prompt tokens go through each step, not what
+any of them computes.
+
 ## Tried and not adopted
 
 - `NCCL_ALGO=allreduce:tree`: 92 us per all-reduce against 84 us for ring.

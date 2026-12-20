@@ -1,0 +1,65 @@
+# Published profile (pub: as released 2026-12-19) vs new profile (new: + indexer split + 8K prefill chunk),
+# original-quality build, alternating cold starts on two 4-node clusters (6 per profile). Each line: start number,
+# profile, then bench/docbench.py with REPS=5 (median and range of 5 runs) and bench/deepdecode.py 30000.
+## cluster 1
+1 new prose        MEDIAN decode= 44.2 tok/s over 5 runs (min 39.6, max 44.4)
+1 new arabic       MEDIAN decode= 37.4 tok/s over 5 runs (min 36.3, max 40.3)
+1 new doc-extract  MEDIAN decode= 48.2 tok/s over 5 runs (min 47.7, max 50.6)
+1 new doc-json     MEDIAN decode= 52.5 tok/s over 5 runs (min 47.8, max 53.1)
+1 new context  30157: prefill  2504 tok/s, decode  47.2 tok/s over 400 tokens
+2 pub prose        MEDIAN decode= 44.7 tok/s over 5 runs (min 40.4, max 46.4)
+2 pub arabic       MEDIAN decode= 38.7 tok/s over 5 runs (min 38.3, max 39.2)
+2 pub doc-extract  MEDIAN decode= 49.2 tok/s over 5 runs (min 47.7, max 52.2)
+2 pub doc-json     MEDIAN decode= 50.0 tok/s over 5 runs (min 49.5, max 54.0)
+2 pub context  30172: prefill  2109 tok/s, decode  50.3 tok/s over 400 tokens
+3 new prose        MEDIAN decode= 41.5 tok/s over 5 runs (min 39.4, max 46.5)
+3 new arabic       MEDIAN decode= 38.4 tok/s over 5 runs (min 37.8, max 40.7)
+3 new doc-extract  MEDIAN decode= 48.1 tok/s over 5 runs (min 47.5, max 50.3)
+3 new doc-json     MEDIAN decode= 53.1 tok/s over 5 runs (min 48.3, max 53.7)
+3 new context  30174: prefill  2564 tok/s, decode  46.7 tok/s over 400 tokens
+4 pub prose        MEDIAN decode= 40.6 tok/s over 5 runs (min 39.3, max 45.6)
+4 pub arabic       MEDIAN decode= 39.8 tok/s over 5 runs (min 38.5, max 40.5)
+4 pub doc-extract  MEDIAN decode= 47.1 tok/s over 5 runs (min 46.6, max 49.9)
+4 pub doc-json     MEDIAN decode= 50.7 tok/s over 5 runs (min 50.3, max 51.8)
+4 pub context  30158: prefill  2132 tok/s, decode  50.0 tok/s over 400 tokens
+5 new prose        MEDIAN decode= 43.9 tok/s over 5 runs (min 39.9, max 47.3)
+5 new arabic       MEDIAN decode= 39.7 tok/s over 5 runs (min 38.8, max 41.0)
+5 new doc-extract  MEDIAN decode= 47.9 tok/s over 5 runs (min 46.2, max 50.3)
+5 new doc-json     MEDIAN decode= 48.6 tok/s over 5 runs (min 47.2, max 51.8)
+5 new context  30170: prefill  2536 tok/s, decode  35.7 tok/s over 400 tokens
+6 pub prose        MEDIAN decode= 39.8 tok/s over 5 runs (min 39.3, max 45.2)
+6 pub arabic       MEDIAN decode= 39.7 tok/s over 5 runs (min 38.6, max 41.7)
+6 pub doc-extract  MEDIAN decode= 49.7 tok/s over 5 runs (min 48.8, max 52.8)
+6 pub doc-json     MEDIAN decode= 50.3 tok/s over 5 runs (min 48.4, max 53.8)
+6 pub context  30147: prefill  2111 tok/s, decode  37.4 tok/s over 400 tokens
+## cluster 2
+1 pub prose        MEDIAN decode= 38.5 tok/s over 5 runs (min 38.0, max 45.4)
+1 pub arabic       MEDIAN decode= 39.6 tok/s over 5 runs (min 37.4, max 41.1)
+1 pub doc-extract  MEDIAN decode= 48.7 tok/s over 5 runs (min 46.4, max 49.6)
+1 pub doc-json     MEDIAN decode= 50.3 tok/s over 5 runs (min 50.1, max 53.3)
+1 pub context  30168: prefill  1989 tok/s, decode  39.4 tok/s over 400 tokens
+2 new prose        MEDIAN decode= 43.1 tok/s over 5 runs (min 40.7, max 46.6)
+2 new arabic       MEDIAN decode= 37.7 tok/s over 5 runs (min 36.7, max 38.7)
+2 new doc-extract  MEDIAN decode= 48.8 tok/s over 5 runs (min 48.0, max 51.7)
+2 new doc-json     MEDIAN decode= 52.1 tok/s over 5 runs (min 48.4, max 53.1)
+2 new context  30158: prefill  2427 tok/s, decode  48.5 tok/s over 400 tokens
+3 pub prose        MEDIAN decode= 41.9 tok/s over 5 runs (min 37.6, max 47.2)
+3 pub arabic       MEDIAN decode= 39.6 tok/s over 5 runs (min 38.6, max 40.3)
+3 pub doc-extract  MEDIAN decode= 48.7 tok/s over 5 runs (min 48.1, max 49.5)
+3 pub doc-json     MEDIAN decode= 51.5 tok/s over 5 runs (min 51.3, max 54.4)
+3 pub context  30163: prefill  1944 tok/s, decode  49.8 tok/s over 400 tokens
+4 new prose        MEDIAN decode= 42.7 tok/s over 5 runs (min 40.3, max 44.7)
+4 new arabic       MEDIAN decode= 38.7 tok/s over 5 runs (min 38.0, max 39.5)
+4 new doc-extract  MEDIAN decode= 46.6 tok/s over 5 runs (min 45.5, max 48.8)
+4 new doc-json     MEDIAN decode= 51.9 tok/s over 5 runs (min 47.1, max 54.7)
+4 new context  30166: prefill  2278 tok/s, decode  38.2 tok/s over 400 tokens
+5 pub prose        MEDIAN decode= 45.3 tok/s over 5 runs (min 39.7, max 47.0)
+5 pub arabic       MEDIAN decode= 38.6 tok/s over 5 runs (min 37.9, max 40.8)
+5 pub doc-extract  MEDIAN decode= 47.9 tok/s over 5 runs (min 46.9, max 51.6)
+5 pub doc-json     MEDIAN decode= 52.2 tok/s over 5 runs (min 49.7, max 52.8)
+5 pub context  30176: prefill  1986 tok/s, decode  50.6 tok/s over 400 tokens
+6 new prose        MEDIAN decode= 43.9 tok/s over 5 runs (min 41.2, max 45.3)
+6 new arabic       MEDIAN decode= 39.0 tok/s over 5 runs (min 37.3, max 40.2)
+6 new doc-extract  MEDIAN decode= 49.9 tok/s over 5 runs (min 43.5, max 50.8)
+6 new doc-json     MEDIAN decode= 52.7 tok/s over 5 runs (min 51.7, max 55.4)
+6 new context  30158: prefill  2268 tok/s, decode  51.8 tok/s over 400 tokens

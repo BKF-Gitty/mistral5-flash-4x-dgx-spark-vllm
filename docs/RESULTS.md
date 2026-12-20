@@ -1,7 +1,12 @@
 # Results: original-quality recipe
 
-All numbers come from `scripts/bench.sh` and `scripts/soak.sh`, run with this repository's scripts and profiles
-on Sparks 3-6 on 2026-12-19. The raw output of every run is in [`bench/results/`](../bench/results/).
+All numbers come from `scripts/bench.sh`, `scripts/longctx.sh` and `scripts/soak.sh`, run with this repository's
+scripts and profiles on two 4-node clusters (Sparks 3-6 and 7-10, same image and weights) on 2026-12-19 and 20. The
+raw output of every run is in [`bench/results/`](../bench/results/).
+
+**Two versions of the profile.** The first release (2026-12-19) had changes 1-7. The current
+`profiles/recommended.env` adds change 8 (the sparse-attention indexer split) and an 8K prefill chunk
+(`BATCHED=8192`). Both are measured below; sections say which one they show.
 
 ## Setup
 
@@ -19,6 +24,29 @@ on Sparks 3-6 on 2026-12-19. The raw output of every run is in [`bench/results/`
   2K-token warm-up. Each size runs twice.
 
 ## Decode
+
+**Current profile against the first release, head to head.** Six cold starts of each, alternating, three on each
+cluster; each start runs `bench/docbench.py` with 5 runs per workload (the median is one reading) and one
+`bench/deepdecode.py 30000` (`bench/results/decode-published-vs-new.txt`):
+
+| workload | first release, 6 starts | **current, 6 starts** | mean of the 6, first release / current |
+|---|---|---|---|
+| prose | 38.5-45.3 | **41.5-44.2** | 41.8 / **43.2** |
+| Arabic | 38.6-39.8 | **37.4-39.7** | 39.3 / **38.5** |
+| document extraction | 47.1-49.7 | **46.6-49.9** | 48.6 / **48.3** |
+| document to JSON | 50.0-52.2 | **48.6-53.1** | 50.8 / **51.8** |
+| with ~30K tokens in context | 37.4-50.6 | **35.7-51.8** | 46.3 / **44.7** |
+
+No difference beyond the start-to-start spread, in either direction: at short context neither part of change 8 runs
+(it starts at 16K and 128K tokens), and the larger prefill chunk does not touch decode. Decode with ~30K tokens in
+context is bimodal: the same fixed document on the same running server reads about 38 tok/s on one request and about
+48 on the next (`bench/results/decode-key-split-on-vs-off.txt`, last part).
+
+Two full bench runs of the current profile (`exact-h-a`, `exact-h-b`, 3 runs per workload): prose 41.0 / 40.5,
+Arabic 39.5 / 38.5, document extraction 46.9 / 46.7, document JSON 49.1 / 50.6, ~30K context 48.1 / 50.4, Arabic
+finance at high effort 39.6 / 38.2, 4 users at once 120.4 / 126.4 tok/s total.
+
+**First release against stock** (two cold starts each, 3 runs per workload, at a 128K limit):
 
 | workload | stock | **recommended, run a** | **recommended, run b** | change (median of runs) |
 |---|---|---|---|---|
@@ -41,7 +69,16 @@ Decode with ~30K tokens in context varies the most between readings, on stock to
 | ~37K tokens | 2,070, 2,130 | 2,195, 2,263 | 2,204, 2,290 |
 | ~73K tokens | 1,822, 2,056 | 2,003, 2,181 | 1,998, 2,206 |
 
-About 6-10% faster than stock, and steadier. Stock prefill varies from day to day: on another day the same stock
+About 6-10% faster than stock, and steadier (first release). The current profile, with the 8K prefill chunk:
+
+| prompt | current, run a | current, run b |
+|---|---|---|
+| ~10K tokens | 2,213, 2,485 | 2,409, 2,490 |
+| ~37K tokens | 2,635, 2,641 | 2,633, 2,627 |
+| ~73K tokens | 2,371, 2,660 | 2,336, 2,656 |
+
+10-30% faster than stock. The chunk alone (no indexer split) measured 2,284-2,586 at these sizes; the indexer split
+adds nothing here below 16K tokens and a little above it. Stock prefill varies from day to day: on another day the same stock
 build measured 1,203 / 1,556-2,154 / 1,615.
 
 ## Choosing the drafting setting
@@ -58,7 +95,7 @@ Neither changes the answers: drafts are only guesses, which the full model check
 ## Quality gate and greedy outputs
 
 - **17 / 17** checks with one right answer (English, Arabic, finance arithmetic, legal facts, extraction, JSON, a
-  tool call, and recall of three facts from a long document) on all four runs, as on stock.
+  tool call, and recall of three facts from a long document) on every run of both profiles, as on stock.
 - **Greedy outputs vs stock** (96 tokens per prompt): the JSON extraction is identical token for token (58/58) on
   every run. The other five prompts follow stock for 11-75 tokens and then take a different word at a near-tie, where
   stock's word is this build's second or third choice. A restart of the stock build does the same: it
@@ -98,36 +135,69 @@ itself after a restart. An earlier measurement with a different technical text s
 (sync-free early exit, BF16 kernel, glue kernels, shared-expert overlap) 99.29% / 0.00079. The switches of that
 build were each measured alone too, and each stayed inside the same band (0.00066-0.00081).
 
+**Current profile:** all texts 98.21% / 0.00169 (`exact-h-a`) and 98.24% / 0.00176 (`exact-h-b`), perplexity
+2.878 and 2.881. The KL equals or is below the restart's; top-1 is a little under the restart's single reading and
+inside the range of all runs of this recipe and its parts (98.15-98.54%). These texts are at most 3,567 tokens, so
+change 8 does not run on them; it is checked on a long document below.
+
+### Long document (change 8)
+
+`bench/kl.py`'s texts are too short for the indexer split to run, so it was checked on a ~153K-token document of
+English project notes (not included here; `bench/results/longdoc-indexer-split-on-vs-off.txt`). The current
+build scored every position of the document (top-5 log-probabilities) twice with the split on and twice with it off,
+each time with a fresh prefill:
+
+| comparison | top-1, all 153,498 positions | KL | top-1 at 128K-153K |
+|---|---|---|---|
+| **off against off (the noise line)** | **97.95%** | **0.00168** | **97.58%** |
+| on against on | 97.98% | 0.00165 | 97.77% |
+| off against on (four pairings) | 97.95-97.98% | 0.00163-0.00169 | 97.67-97.76% |
+
+The split moves the predictions exactly as much as a second run of the same build does, at every depth (0-16K,
+16-64K, 64-128K and 128K+ are in the file). Agreement is lower than on the short texts for every pairing alike: this
+document is harder to predict (perplexity 3.73 against 2.88).
+
 The 8-bit recipe, for contrast, moves about 3x as far overall and about 7x on the Arabic memo, and is 1-3 points
 lower on top-1.
 
 ## Long context (512K)
 
-`MAXLEN=524288` (the default), same profile, same memory setting (`GMU=0.85`). The KV pool holds 4,268,344 tokens
-(8.1x a full 512K request). Host memory free while serving stayed at 1-2 GiB.
+`MAXLEN=524288` (the default), same memory setting (`GMU=0.85`). The KV pool holds 4,268,344 tokens (8.1x a full
+512K request). Host memory free while serving stayed at 1-2 GiB.
 
 `scripts/longctx.sh`: a fresh contract-like document with three facts planted at 10%, 50% and 90% of its length;
-the model is asked for all three and a 200-word summary (`bench/results/longctx-exact-512k.txt`).
+the model is asked for all three and a 200-word summary (`bench/results/longctx-exact-h.txt` for the current
+profile, `longctx-exact-512k.txt` for the first release).
 
-| prompt tokens | prefill | time to first token | decode afterwards | recall |
-|---|---|---|---|---|
-| 258K | 1,616 tok/s | 160 s | 39.6 tok/s | 3/3 |
-| 507K | 1,350 tok/s | 376 s | 34.5 tok/s | 3/3 |
+| prompt tokens | profile | prefill | time to first token | decode afterwards | recall |
+|---|---|---|---|---|---|
+| 258K | first release | 1,616 tok/s | 160 s | 39.6 tok/s | 3/3 |
+| 258K | **current** | **2,448 tok/s** | **106 s** | **45.9 tok/s** | 3/3 |
+| 507K | first release | 1,350 tok/s | 376 s | 34.5 tok/s | 3/3 |
+| 507K | **current** | **2,211 tok/s** | **230 s** | **46.7 tok/s** | 3/3 |
 
-The standard bench at 512K (`bench/results/exact-512k.txt`) matches the 128K runs: prose 44.2, Arabic 39.1, document
+How the two parts add up (Sparks 3-6, one run each; `exact-split-only`, `exact-split-8k`, `exact-8k-nosplit` in `bench/results/`): the indexer split alone gave 2,128 / 1,970 tok/s prefill at
+258K / 507K and 43.2 / 45.1 tok/s decode; with the 8K chunk added, run right after it, 2,448 / 2,216 and 45.0 / 45.7.
+The 8K chunk without the split, earlier the same evening, gave 1,921 / 1,457 and 41.8 / 34.0. So the split brings
+most of the gain, and nearly all of the long-context decode gain.
+
+The first release's standard bench at 512K (`bench/results/exact-512k.txt`) matches its 128K runs: prose 44.2, Arabic 39.1, document
 extraction 50.4, document JSON 53.2 tok/s, decode at ~30K context 52.2, 4 users 121.3, quality gate 17/17, accuracy vs
 stock 98.31% / 0.00145.
 
 Soak at 512K (`SOAK_LONG_TOKENS=400000 scripts/soak.sh exact-512k 30`): **118 of 118 requests correct**, 48 waves, 61,245 tokens
 generated, 0 errors in any rank's log. Waves that included the ~400K request took about 5 minutes.
 
-**Why 512K and not 1M:** prefill slows as the prompt grows (~2,200 tok/s at 73K, 1,616 at 258K, 1,350 at 507K). A
-1M-token prompt would take at least 13 minutes to read, likely more. The model accepts 1M and the KV pool would
+Soak of the current profile at 512K (`bench/results/soak-exact-h.txt`): **124 of 124 requests correct**, 48 waves,
+69,889 tokens generated, 0 errors in any rank's log.
+
+**Why 512K and not 1M:** prefill slows as the prompt grows (current profile: ~2,600 tok/s at 73K, 2,448 at 258K,
+2,211 at 507K). A 1M-token prompt would take at least 8 minutes to read, likely more. The model accepts 1M and the KV pool would
 hold it, so raising `MAXLEN` is possible, but it was not tested here.
 
 ## Soak
 
-`scripts/soak.sh exact 30` on the recommended profile: **188 of 188 requests correct over 30 minutes** (71 waves of
+`scripts/soak.sh exact 30` on the first release's profile, 128K limit: **188 of 188 requests correct over 30 minutes** (71 waves of
 1-6 users at once: short chat, English and Arabic prose, 4K-document summaries, JSON mode, tool calls,
 temperature-1.0 sampling, and a ~120K-token request every 12th wave), 96,089 tokens generated, **0 errors** in any
 rank's server log. Each response is checked for an HTTP error, an abnormal stop, an empty answer, invalid JSON or a
@@ -144,7 +214,8 @@ kernel author's own runs; the rest are Claude's independent runs.
 | + one-shot RoCE sums, fused residual (Gemini) | 35.2-36.9 | 30.9-32.9 | 38.8 / 41.1 | 2,085 / 2,055 / 1,842 |
 | + BF16 router, MoE input fix, smarter drafting (draft head, reduced vocabulary, early exit, clean-ups) | 43.3 | 37.0 | 44.8 / 53.7 | 2,177-2,181 / 1,967-2,265 / 2,029-2,188 |
 | + sync-free early exit, exact BF16 kernel, glue kernels, shared-expert overlap | 44.9 | 40.1 | 44.8 / 52.5 | |
-| **this recipe, run end to end with its own scripts (two runs)** | **43.8-44.2** | **40.1-40.4** | **48.0-48.6 / 51.9-54.6** | **2,181-2,221 / 2,195-2,290 / 1,998-2,206** |
+| first release, run end to end with its own scripts (two runs) | 43.8-44.2 | 40.1-40.4 | 48.0-48.6 / 51.9-54.6 | 2,181-2,221 / 2,195-2,290 / 1,998-2,206 |
+| **current: + indexer split, 8K prefill chunk (6 cold starts; prefill two runs)** | **41.5-44.2** | **37.4-39.7** | **46.6-49.9 / 48.6-53.1** | **2,213-2,490 / 2,627-2,641 / 2,336-2,660** |
 
 Single-user decode moves by a few tok/s from one cold start to the next (the cause was not pinned down). Compare
 builds by their ranges, not by one reading.
