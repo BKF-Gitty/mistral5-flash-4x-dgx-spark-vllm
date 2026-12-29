@@ -1,0 +1,55 @@
+== exact-k5-b  2026-12-19
+== decode
+prose        prompt=    31 out= 500 ttft=  0.39s decode= 43.8 tok/s
+prose        prompt=    31 out= 500 ttft=  0.37s decode= 46.0 tok/s
+prose        prompt=    31 out= 500 ttft=  0.37s decode= 44.0 tok/s
+prose        MEDIAN decode= 44.0 tok/s over 3 runs (min 43.8, max 46.0)
+arabic       prompt=    41 out= 500 ttft=  0.46s decode= 39.4 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.39s decode= 41.9 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.41s decode= 40.6 tok/s
+arabic       MEDIAN decode= 40.6 tok/s over 3 runs (min 39.4, max 41.9)
+doc-extract  prompt=  3993 out= 500 ttft=  2.74s decode= 50.4 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.69s decode= 52.0 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.68s decode= 50.8 tok/s
+doc-extract  MEDIAN decode= 50.8 tok/s over 3 runs (min 50.4, max 52.0)
+doc-json     prompt=  4004 out= 500 ttft=  0.68s decode= 49.3 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.66s decode= 54.1 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.65s decode= 60.1 tok/s
+doc-json     MEDIAN decode= 54.1 tok/s over 3 runs (min 49.3, max 60.1)
+== prefill
+prefill   9790 tokens in   4.55s ->   2152 tok/s
+prefill  36680 tokens in  18.46s ->   1988 tok/s
+prefill  73339 tokens in  37.54s ->   1954 tok/s
+prefill   9790 tokens in   4.53s ->   2160 tok/s
+prefill  36682 tokens in  16.40s ->   2236 tok/s
+prefill  73341 tokens in  34.29s ->   2139 tok/s
+== decode at depth
+context  30168: prefill  2138 tok/s, decode  43.5 tok/s over 400 tokens
+== quality
+QUALITY 17/17 passed
+== accuracy vs stock
+file                         tokens   top1 %        KL    |d lp|  ppl ref ppl cand
+ar-memo (left out)              953   98.85%   0.00116   0.02688    2.678    2.676
+en-apache-license.txt          2192  100.00%   0.00001   0.00039    1.025    1.025
+en-memo (left out)              907   98.90%   0.00164   0.03131    2.316    2.321
+en-tech-readme.txt             3567   97.48%   0.00328   0.04881    5.854    5.853
+ALL                            7619   98.54%   0.00188   0.03005    2.879    2.880
+== greedy vs stock
+Comparing ref-exact-k5-b.json vs ref-stock.json:
+Prompt       | Agree     | Exact | First split (ref vs cand, top-2 margins)
+----------------------------------------------------------------------------------------------------
+en_legal     |  75/96    | True  | idx 75: '/'(-0.878, gap=0.272) vs ' between'(-1.031, gap=0.143); ref in cand top-2
+ar_finance   |  29/96    | True  | idx 29: ' liabilities'(-1.112, gap=0.054) vs ' deferred'(-1.093, gap=0.108); ref in cand top-2
+math         |  30/96    | True  | idx 30: '24'(-0.708, gap=0.018) vs '5'(-0.706, gap=0.057); ref in cand top-2
+json         |  58/58    | True  | 100% match
+code         |  51/96    | True  | idx 51: ' design'(-1.012, gap=0.025) vs ' implement'(-0.951, gap=0.130); ref in cand top-2
+doc          |  42/96    | True  | idx 42: ' exact'(-1.010, gap=0.118) vs ' final'(-0.972, gap=0.124); ref in cand top-2
+== smoke
+--- arithmetic (low effort): 0.7s finish=stop out_tokens=25 -> 36.4 tok/s
+--- tool call: 1.8s finish=tool_calls out_tokens=69 -> 38.4 tok/s
+--- Arabic finance (high effort): 19.1s finish=stop out_tokens=766 -> 40.0 tok/s
+--- 4 users at once: total 122.8 tok/s, each ~33.0 tok/s
+== extra depth (exact-k5-b)
+context  30156: prefill  2149 tok/s, decode  46.4 tok/s over 400 tokens
+context  30167: prefill  2144 tok/s, decode  38.1 tok/s over 400 tokens
+context  94516: prefill  2036 tok/s, decode  43.4 tok/s over 400 tokens

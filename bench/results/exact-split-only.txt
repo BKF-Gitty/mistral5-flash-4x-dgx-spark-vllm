@@ -1,0 +1,43 @@
+== exact-split-only  2026-12-19
+== decode
+prose        prompt=    31 out= 500 ttft=  0.40s decode= 38.7 tok/s
+prose        prompt=    31 out= 500 ttft=  0.37s decode= 40.4 tok/s
+prose        prompt=    31 out= 500 ttft=  0.36s decode= 43.5 tok/s
+prose        MEDIAN decode= 40.4 tok/s over 3 runs (min 38.7, max 43.5)
+arabic       prompt=    41 out= 500 ttft=  0.44s decode= 38.1 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.38s decode= 37.3 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.41s decode= 38.8 tok/s
+arabic       MEDIAN decode= 38.1 tok/s over 3 runs (min 37.3, max 38.8)
+doc-extract  prompt=  3993 out= 500 ttft=  2.86s decode= 47.6 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.62s decode= 46.8 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.60s decode= 47.0 tok/s
+doc-extract  MEDIAN decode= 47.0 tok/s over 3 runs (min 46.8, max 47.6)
+doc-json     prompt=  4004 out= 500 ttft=  0.66s decode= 54.3 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.61s decode= 54.4 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.64s decode= 51.9 tok/s
+doc-json     MEDIAN decode= 54.3 tok/s over 3 runs (min 51.9, max 54.4)
+== prefill
+prefill   9788 tokens in   4.40s ->   2223 tok/s
+prefill  36684 tokens in  15.79s ->   2324 tok/s
+prefill  73343 tokens in  31.70s ->   2314 tok/s
+prefill   9790 tokens in   4.35s ->   2253 tok/s
+prefill  36684 tokens in  15.71s ->   2335 tok/s
+prefill  73339 tokens in  31.51s ->   2327 tok/s
+== decode at depth
+context  30165: prefill  2251 tok/s, decode  51.1 tok/s over 400 tokens
+== quality
+QUALITY 17/17 passed
+== accuracy vs stock
+file                         tokens   top1 %        KL    |d lp|  ppl ref ppl cand
+ar-memo (left out)              953   98.74%   0.00090   0.02601    2.678    2.676
+en-apache-license.txt          2192  100.00%   0.00001   0.00023    1.025    1.025
+en-memo (left out)              907   99.01%   0.00136   0.02893    2.316    2.321
+en-tech-readme.txt             3567   97.42%   0.00260   0.04848    5.854    5.862
+ALL                            7619   98.52%   0.00149   0.02946    2.879    2.882
+== greedy vs stock
+(no ref-stock.json yet)
+== smoke
+--- arithmetic (low effort): 0.8s finish=stop out_tokens=25 -> 33.3 tok/s
+--- tool call: 1.4s finish=tool_calls out_tokens=56 -> 40.8 tok/s
+--- Arabic finance (high effort): 21.8s finish=stop out_tokens=823 -> 37.8 tok/s
+--- 4 users at once: total 126.5 tok/s, each ~33.4 tok/s

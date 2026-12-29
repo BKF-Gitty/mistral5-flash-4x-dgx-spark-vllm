@@ -1,0 +1,39 @@
+# Long-document accuracy: a ~153K-token document of English project notes (not included) scored teacher-forced
+# (top-5 prompt log-probabilities at every position) on the original-quality build with the indexer split on and off,
+# two fresh prefills each (different cache_salt). Columns: positions, top-1 agreement, approx KL, mean |d logprob| of
+# the actual next token, perplexity of each side. 'off-a vs off-b' is the build against itself: the noise line.
+-- tf off-a vs off-b
+depth              pos   top1 %        KL    |d lp|    ppl a    ppl b
+0K-16K           16383   99.21%   0.00129   0.01956    1.532    1.533
+16K-64K          49152   97.98%   0.00171   0.04391    4.173    4.173
+64K-128K         65536   97.75%   0.00173   0.04336    3.951    3.952
+128K-end         22427   97.58%   0.00177   0.04794    4.728    4.731
+0K-end          153498   97.95%   0.00168   0.04167    3.730    3.732
+-- tf on-a vs on-b
+depth              pos   top1 %        KL    |d lp|    ppl a    ppl b
+0K-16K           16383   99.27%   0.00109   0.01824    1.533    1.533
+16K-64K          49152   97.92%   0.00171   0.04364    4.173    4.170
+64K-128K         65536   97.77%   0.00170   0.04276    3.951    3.951
+128K-end         22427   97.77%   0.00176   0.04660    4.723    4.729
+0K-end          153498   97.98%   0.00165   0.04098    3.730    3.730
+-- tf off-a vs on-a
+depth              pos   top1 %        KL    |d lp|    ppl a    ppl b
+0K-16K           16383   99.17%   0.00122   0.01898    1.532    1.533
+16K-64K          49152   97.95%   0.00171   0.04400    4.173    4.173
+64K-128K         65536   97.75%   0.00175   0.04350    3.951    3.951
+128K-end         22427   97.76%   0.00182   0.04776    4.728    4.723
+0K-end          153498   97.97%   0.00169   0.04166    3.730    3.730
+-- tf off-b vs on-b
+depth              pos   top1 %        KL    |d lp|    ppl a    ppl b
+0K-16K           16383   99.18%   0.00121   0.01899    1.533    1.533
+16K-64K          49152   97.83%   0.00168   0.04375    4.173    4.170
+64K-128K         65536   97.83%   0.00165   0.04269    3.952    3.951
+128K-end         22427   97.67%   0.00176   0.04723    4.731    4.729
+0K-end          153498   97.95%   0.00163   0.04116    3.732    3.730
+-- tf off-a vs on-b
+depth              pos   top1 %        KL    |d lp|    ppl a    ppl b
+0K-16K           16383   99.20%   0.00120   0.01890    1.532    1.533
+16K-64K          49152   97.96%   0.00166   0.04363    4.173    4.170
+64K-128K         65536   97.80%   0.00174   0.04340    3.951    3.951
+128K-end         22427   97.70%   0.00178   0.04723    4.728    4.729
+0K-end          153498   97.98%   0.00166   0.04142    3.730    3.730

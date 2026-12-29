@@ -1,0 +1,99 @@
+# Key split (VLLM_MISTRAL5_INDEXER_KEY_SPLIT) on vs off, everything else as profiles/recommended.env, alternating cold
+# starts on two 4-node clusters (6 per arm); same columns as decode-published-vs-new.txt.
+## cluster 1
+1 on prose        MEDIAN decode= 41.6 tok/s over 5 runs (min 39.3, max 44.2)
+1 on arabic       MEDIAN decode= 39.2 tok/s over 5 runs (min 36.9, max 41.4)
+1 on doc-extract  MEDIAN decode= 48.6 tok/s over 5 runs (min 47.9, max 49.2)
+1 on doc-json     MEDIAN decode= 50.4 tok/s over 5 runs (min 48.1, max 52.6)
+1 on context  30172: prefill  2547 tok/s, decode  51.3 tok/s over 400 tokens
+2 off prose        MEDIAN decode= 41.8 tok/s over 5 runs (min 39.6, max 44.2)
+2 off arabic       MEDIAN decode= 39.1 tok/s over 5 runs (min 37.7, max 40.9)
+2 off doc-extract  MEDIAN decode= 48.8 tok/s over 5 runs (min 47.3, max 54.0)
+2 off doc-json     MEDIAN decode= 52.1 tok/s over 5 runs (min 51.3, max 53.0)
+2 off context  30157: prefill  2470 tok/s, decode  47.9 tok/s over 400 tokens
+3 on prose        MEDIAN decode= 40.1 tok/s over 5 runs (min 38.5, max 44.1)
+3 on arabic       MEDIAN decode= 38.5 tok/s over 5 runs (min 37.2, max 40.4)
+3 on doc-extract  MEDIAN decode= 47.9 tok/s over 5 runs (min 46.4, max 53.8)
+3 on doc-json     MEDIAN decode= 51.5 tok/s over 5 runs (min 49.9, max 53.1)
+3 on context  30181: prefill  2578 tok/s, decode  46.6 tok/s over 400 tokens
+4 off prose        MEDIAN decode= 41.8 tok/s over 5 runs (min 40.1, max 46.9)
+4 off arabic       MEDIAN decode= 38.8 tok/s over 5 runs (min 38.2, max 39.7)
+4 off doc-extract  MEDIAN decode= 48.8 tok/s over 5 runs (min 45.9, max 51.0)
+4 off doc-json     MEDIAN decode= 51.0 tok/s over 5 runs (min 48.7, max 53.0)
+4 off context  30169: prefill  2535 tok/s, decode  48.7 tok/s over 400 tokens
+5 on prose        MEDIAN decode= 40.9 tok/s over 5 runs (min 39.8, max 46.2)
+5 on arabic       MEDIAN decode= 39.1 tok/s over 5 runs (min 37.9, max 42.4)
+5 on doc-extract  MEDIAN decode= 49.1 tok/s over 5 runs (min 46.1, max 49.5)
+5 on doc-json     MEDIAN decode= 51.3 tok/s over 5 runs (min 49.1, max 52.4)
+5 on context  30155: prefill  2509 tok/s, decode  44.6 tok/s over 400 tokens
+6 off prose        MEDIAN decode= 40.2 tok/s over 5 runs (min 39.8, max 41.1)
+6 off arabic       MEDIAN decode= 38.5 tok/s over 5 runs (min 37.6, max 39.2)
+6 off doc-extract  MEDIAN decode= 49.1 tok/s over 5 runs (min 46.8, max 51.3)
+6 off doc-json     MEDIAN decode= 52.2 tok/s over 5 runs (min 50.0, max 54.0)
+6 off context  30150: prefill  2507 tok/s, decode  37.1 tok/s over 400 tokens
+## cluster 2
+1 off prose        MEDIAN decode= 41.0 tok/s over 5 runs (min 38.8, max 47.1)
+1 off arabic       MEDIAN decode= 38.0 tok/s over 5 runs (min 37.4, max 38.8)
+1 off doc-extract  MEDIAN decode= 48.5 tok/s over 5 runs (min 47.9, max 50.4)
+1 off doc-json     MEDIAN decode= 49.8 tok/s over 5 runs (min 46.5, max 52.9)
+1 off context  30167: prefill  2548 tok/s, decode  45.8 tok/s over 400 tokens
+2 on prose        MEDIAN decode= 42.1 tok/s over 5 runs (min 38.5, max 46.2)
+2 on arabic       MEDIAN decode= 39.6 tok/s over 5 runs (min 36.3, max 40.1)
+2 on doc-extract  MEDIAN decode= 49.4 tok/s over 5 runs (min 46.1, max 52.2)
+2 on doc-json     MEDIAN decode= 51.0 tok/s over 5 runs (min 49.9, max 53.1)
+2 on context  30150: prefill  2523 tok/s, decode  36.8 tok/s over 400 tokens
+3 off prose        MEDIAN decode= 42.5 tok/s over 5 runs (min 40.3, max 44.2)
+3 off arabic       MEDIAN decode= 39.2 tok/s over 5 runs (min 37.6, max 40.1)
+3 off doc-extract  MEDIAN decode= 49.0 tok/s over 5 runs (min 47.8, max 50.6)
+3 off doc-json     MEDIAN decode= 52.1 tok/s over 5 runs (min 49.1, max 53.4)
+3 off context  30162: prefill  2500 tok/s, decode  46.5 tok/s over 400 tokens
+4 on prose        MEDIAN decode= 43.5 tok/s over 5 runs (min 37.6, max 45.0)
+4 on arabic       MEDIAN decode= 38.3 tok/s over 5 runs (min 37.3, max 39.7)
+4 on doc-extract  MEDIAN decode= 48.8 tok/s over 5 runs (min 48.2, max 51.2)
+4 on doc-json     MEDIAN decode= 53.4 tok/s over 5 runs (min 47.6, max 54.9)
+4 on context  30147: prefill  2531 tok/s, decode  37.0 tok/s over 400 tokens
+5 off prose        MEDIAN decode= 44.4 tok/s over 5 runs (min 40.4, max 45.6)
+5 off arabic       MEDIAN decode= 38.9 tok/s over 5 runs (min 38.2, max 39.5)
+5 off doc-extract  MEDIAN decode= 48.6 tok/s over 5 runs (min 46.8, max 54.0)
+5 off doc-json     MEDIAN decode= 52.1 tok/s over 5 runs (min 47.1, max 53.8)
+5 off context  30150: prefill  2533 tok/s, decode  50.6 tok/s over 400 tokens
+6 on prose        MEDIAN decode= 43.5 tok/s over 5 runs (min 40.8, max 45.4)
+6 on arabic       MEDIAN decode= 38.0 tok/s over 5 runs (min 37.3, max 38.3)
+6 on doc-extract  MEDIAN decode= 45.8 tok/s over 5 runs (min 45.1, max 47.6)
+6 on doc-json     MEDIAN decode= 51.4 tok/s over 5 runs (min 49.4, max 53.1)
+6 on context  30185: prefill  2516 tok/s, decode  36.9 tok/s over 400 tokens
+# Same comparison at ~30K tokens of context with four fixed documents (SEED=1-4), twice each per cold start.
+## cluster 1
+off seed 1 context  30179: prefill  1922 tok/s, decode  46.9 tok/s over 400 tokens
+off seed 2 context  30163: prefill  2637 tok/s, decode  47.6 tok/s over 400 tokens
+off seed 3 context  30172: prefill  2637 tok/s, decode  44.7 tok/s over 400 tokens
+off seed 4 context  30173: prefill  2632 tok/s, decode  39.8 tok/s over 400 tokens
+off seed 1 context  30179: prefill 48588 tok/s, decode  46.0 tok/s over 400 tokens
+off seed 2 context  30163: prefill 49707 tok/s, decode  38.6 tok/s over 400 tokens
+off seed 3 context  30172: prefill 47116 tok/s, decode  47.3 tok/s over 400 tokens
+off seed 4 context  30173: prefill 47106 tok/s, decode  45.4 tok/s over 400 tokens
+on seed 1 context  30179: prefill  1943 tok/s, decode  48.9 tok/s over 400 tokens
+on seed 2 context  30163: prefill  2621 tok/s, decode  49.5 tok/s over 400 tokens
+on seed 3 context  30172: prefill  2620 tok/s, decode  50.3 tok/s over 400 tokens
+on seed 4 context  30173: prefill  2622 tok/s, decode  49.1 tok/s over 400 tokens
+on seed 1 context  30179: prefill 48197 tok/s, decode  48.8 tok/s over 400 tokens
+on seed 2 context  30163: prefill 48733 tok/s, decode  49.6 tok/s over 400 tokens
+on seed 3 context  30172: prefill 48621 tok/s, decode  49.4 tok/s over 400 tokens
+on seed 4 context  30173: prefill 49100 tok/s, decode  45.1 tok/s over 400 tokens
+## cluster 2
+on seed 1 context  30179: prefill  1892 tok/s, decode  49.4 tok/s over 400 tokens
+on seed 2 context  30163: prefill  2616 tok/s, decode  37.9 tok/s over 400 tokens
+on seed 3 context  30172: prefill  2625 tok/s, decode  44.6 tok/s over 400 tokens
+on seed 4 context  30173: prefill  2614 tok/s, decode  43.3 tok/s over 400 tokens
+on seed 1 context  30179: prefill 48233 tok/s, decode  49.0 tok/s over 400 tokens
+on seed 2 context  30163: prefill 48812 tok/s, decode  49.7 tok/s over 400 tokens
+on seed 3 context  30172: prefill 46517 tok/s, decode  48.6 tok/s over 400 tokens
+on seed 4 context  30173: prefill 46827 tok/s, decode  37.7 tok/s over 400 tokens
+off seed 1 context  30179: prefill  1954 tok/s, decode  48.5 tok/s over 400 tokens
+off seed 2 context  30163: prefill  2628 tok/s, decode  48.3 tok/s over 400 tokens
+off seed 3 context  30172: prefill  2629 tok/s, decode  51.2 tok/s over 400 tokens
+off seed 4 context  30173: prefill  2633 tok/s, decode  40.5 tok/s over 400 tokens
+off seed 1 context  30179: prefill 47891 tok/s, decode  49.6 tok/s over 400 tokens
+off seed 2 context  30163: prefill 49103 tok/s, decode  40.0 tok/s over 400 tokens
+off seed 3 context  30172: prefill 48869 tok/s, decode  48.5 tok/s over 400 tokens
+off seed 4 context  30173: prefill 48708 tok/s, decode  47.6 tok/s over 400 tokens
